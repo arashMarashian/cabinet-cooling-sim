@@ -1,0 +1,177 @@
+/*---------------------------------------------------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  2406                                  |
+|   \\  /    A nd           | Website:  www.openfoam.com                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+Build  : _9bfe8264-20241212 OPENFOAM=2406 patch=241212 version=2406
+Arch   : "LSB;label=32;scalar=64"
+Exec   : buoyantSimpleFoam
+Date   : Oct 21 2025
+Time   : 15:14:35
+Host   : LAPTOP-OMI7SJ1E
+PID    : 127285
+I/O    : uncollated
+Case   : /home/arash/git/cabinet-cooling-sim/openfoam_case_thermal
+nProcs : 1
+trapFpe: Floating point exception trapping enabled (FOAM_SIGFPE).
+fileModificationChecking : Monitoring run-time modified files using timeStampMaster (fileModificationSkew 5, maxFileModificationPolls 20)
+allowSystemOperations : Allowing user-supplied system call operations
+
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+Create time
+
+Create mesh for time = 0
+
+
+SIMPLE: convergence criteria
+    field U	 tolerance 0.0001
+    field p_rgh	 tolerance 0.001
+    field h	 tolerance 0.0001
+    field k	 tolerance 0.0001
+    field epsilon	 tolerance 0.0001
+
+Reading thermophysical properties
+
+Selecting thermodynamics package 
+{
+    type            heRhoThermo;
+    mixture         pureMixture;
+    transport       sutherland;
+    thermo          hConst;
+    equationOfState perfectGas;
+    specie          specie;
+    energy          sensibleEnthalpy;
+}
+
+Reading field U
+
+Reading/calculating face flux field phi
+
+Creating turbulence model
+
+Selecting turbulence model type RAS
+Selecting RAS turbulence model kEpsilon
+RAS
+{
+    RASModel        kEpsilon;
+    turbulence      on;
+    printCoeffs     on;
+    Cmu             0.09;
+    C1              1.44;
+    C2              1.92;
+    C3              0;
+    sigmak          1;
+    sigmaEps        1.3;
+}
+
+
+Reading g
+
+Reading hRef
+Calculating field g.h
+
+Reading field p_rgh
+
+No MRF models present
+
+Radiation model not active: radiationProperties not found
+Selecting radiationModel none
+Creating finite volume options from "system/fvOptions"
+
+Selecting finite volume options type limitTemperature
+    Source: limitTemperature
+    - selecting all cells
+    - selected 23040 cell(s) with volume 0.36
+
+Starting time loop
+
+Time = 1
+
+smoothSolver:  Solving for Ux, Initial residual = 1, Final residual = 0.0117615, No Iterations 2
+smoothSolver:  Solving for Uy, Initial residual = 0.999846, Final residual = 0.0109331, No Iterations 2
+smoothSolver:  Solving for Uz, Initial residual = 0.138681, Final residual = 0.00377131, No Iterations 1
+smoothSolver:  Solving for h, Initial residual = 1, Final residual = 0.0129444, No Iterations 2
+limitTemperature=limitTemperature, Type=Lower, LimitedCells=3113, CellsPercent=13.51, Tmin=250, UnlimitedTmin=300
+limitTemperature=limitTemperature, Type=Upper, LimitedCells=12, CellsPercent=0.05, Tmax=350, UnlimitedTmax=300
+GAMG:  Solving for p_rgh, Initial residual = 0.999986, Final residual = 0.0355613, No Iterations 1
+time step continuity errors : sum local = 227305, global = 107836, cumulative = 107836
+rho min/max : 1.00835 1.41169
+smoothSolver:  Solving for epsilon, Initial residual = 1, Final residual = 0.00348074, No Iterations 1
+smoothSolver:  Solving for k, Initial residual = 1, Final residual = 0.000135371, No Iterations 1
+ExecutionTime = 0.33 s  ClockTime = 1 s
+
+Time = 2
+
+smoothSolver:  Solving for Ux, Initial residual = 0.1868, Final residual = 0.000841906, No Iterations 1
+smoothSolver:  Solving for Uy, Initial residual = 0.157877, Final residual = 0.00243901, No Iterations 1
+smoothSolver:  Solving for Uz, Initial residual = 0.153467, Final residual = 0.00213845, No Iterations 1
+smoothSolver:  Solving for h, Initial residual = 0.999999, Final residual = 0.00914922, No Iterations 1
+limitTemperature=limitTemperature, Type=Lower, LimitedCells=8981, CellsPercent=38.98, Tmin=250, UnlimitedTmin=250
+limitTemperature=limitTemperature, Type=Upper, LimitedCells=358, CellsPercent=1.55, Tmax=350, UnlimitedTmax=350
+GAMG:  Solving for p_rgh, Initial residual = 1, Final residual = 0.0420051, No Iterations 3
+time step continuity errors : sum local = 102513, global = 13848.5, cumulative = 121685
+rho min/max : -9.44627e-05 0.891411
+smoothSolver:  Solving for epsilon, Initial residual = 0.606659, Final residual = 0.0160122, No Iterations 1
+smoothSolver:  Solving for k, Initial residual = 0.77772, Final residual = 0.0182374, No Iterations 1
+ExecutionTime = 0.57 s  ClockTime = 1 s
+
+Time = 3
+
+smoothSolver:  Solving for Ux, Initial residual = 0.203844, Final residual = 0.00833775, No Iterations 1
+smoothSolver:  Solving for Uy, Initial residual = 0.945605, Final residual = 0.0352191, No Iterations 1
+smoothSolver:  Solving for Uz, Initial residual = 0.93866, Final residual = 0.0417875, No Iterations 1
+smoothSolver:  Solving for h, Initial residual = 0.15189, Final residual = 0.00522093, No Iterations 1
+limitTemperature=limitTemperature, Type=Lower, LimitedCells=10984, CellsPercent=47.67, Tmin=250, UnlimitedTmin=250
+limitTemperature=limitTemperature, Type=Upper, LimitedCells=11488, CellsPercent=49.86, Tmax=350, UnlimitedTmax=350
+GAMG:  Solving for p_rgh, Initial residual = 0.913447, Final residual = 0.0579189, No Iterations 2
+time step continuity errors : sum local = 66407.1, global = -168.404, cumulative = 121516
+rho min/max : -4.23379e+06 -1.24186e-06
+smoothSolver:  Solving for epsilon, Initial residual = 0.0340884, Final residual = 5.74922e-11, No Iterations 1
+bounding epsilon, min: -3.36117e+13 max: 1.21839e+13 average: -6.32955e+10
+smoothSolver:  Solving for k, Initial residual = 0.138576, Final residual = 0.00547624, No Iterations 1
+bounding k, min: -1.08421e+11 max: 2.84053e+10 average: -4.33946e+08
+ExecutionTime = 0.78 s  ClockTime = 1 s
+
+Time = 4
+
+smoothSolver:  Solving for Ux, Initial residual = 0.0593191, Final residual = 0.00373784, No Iterations 1
+smoothSolver:  Solving for Uy, Initial residual = 0.0560406, Final residual = 0.00101243, No Iterations 1
+smoothSolver:  Solving for Uz, Initial residual = 0.0715589, Final residual = 0.0042216, No Iterations 1
+smoothSolver:  Solving for h, Initial residual = 0.193842, Final residual = 0.00500136, No Iterations 2
+limitTemperature=limitTemperature, Type=Lower, LimitedCells=9619, CellsPercent=41.75, Tmin=250, UnlimitedTmin=250
+limitTemperature=limitTemperature, Type=Upper, LimitedCells=8325, CellsPercent=36.13, Tmax=350, UnlimitedTmax=350
+GAMG:  Solving for p_rgh, Initial residual = 0.998006, Final residual = 0.00382373, No Iterations 1
+time step continuity errors : sum local = 6.16494e+13, global = 218942, cumulative = 340459
+rho min/max : -1.738e+16 8.0726e+16
+smoothSolver:  Solving for epsilon, Initial residual = 0.0419904, Final residual = 0.00127898, No Iterations 2
+bounding epsilon, min: -5.10926e+17 max: 2.46272e+19 average: 1.10276e+17
+smoothSolver:  Solving for k, Initial residual = 0.94578, Final residual = 0.0268988, No Iterations 2
+bounding k, min: -4.60723e+18 max: 3.41744e+19 average: 3.48611e+16
+ExecutionTime = 1.04 s  ClockTime = 1 s
+
+Time = 5
+
+smoothSolver:  Solving for Ux, Initial residual = 0.308965, Final residual = 0.00687337, No Iterations 1
+smoothSolver:  Solving for Uy, Initial residual = 0.3838, Final residual = 0.00860882, No Iterations 1
+smoothSolver:  Solving for Uz, Initial residual = 0.315186, Final residual = 0.0222725, No Iterations 1
+smoothSolver:  Solving for h, Initial residual = 1, Final residual = 0.0437978, No Iterations 1
+limitTemperature=limitTemperature, Type=Lower, LimitedCells=6197, CellsPercent=26.9, Tmin=250, UnlimitedTmin=250
+limitTemperature=limitTemperature, Type=Upper, LimitedCells=16666, CellsPercent=72.34, Tmax=350, UnlimitedTmax=350
+[stack trace]
+=============
+#1  Foam::sigFpe::sigHandler(int) in /usr/lib/openfoam/openfoam2406/platforms/linux64GccDPInt32Opt/lib/libOpenFOAM.so
+#2  ? in /lib/x86_64-linux-gnu/libc.so.6
+#3  Foam::GAMGSolver::scale(Foam::Field<double>&, Foam::Field<double>&, Foam::lduMatrix const&, Foam::FieldField<Foam::Field, double> const&, Foam::UPtrList<Foam::lduInterfaceField const> const&, Foam::Field<double> const&, unsigned char) const in /usr/lib/openfoam/openfoam2406/platforms/linux64GccDPInt32Opt/lib/libOpenFOAM.so
+#4  Foam::GAMGSolver::Vcycle(Foam::PtrList<Foam::lduMatrix::smoother> const&, Foam::Field<double>&, Foam::Field<double> const&, Foam::Field<double>&, Foam::Field<double>&, Foam::Field<double>&, Foam::Field<double>&, Foam::Field<double>&, Foam::PtrList<Foam::Field<double> >&, Foam::PtrList<Foam::Field<double> >&, unsigned char) const in /usr/lib/openfoam/openfoam2406/platforms/linux64GccDPInt32Opt/lib/libOpenFOAM.so
+#5  Foam::GAMGSolver::solve(Foam::Field<double>&, Foam::Field<double> const&, unsigned char) const in /usr/lib/openfoam/openfoam2406/platforms/linux64GccDPInt32Opt/lib/libOpenFOAM.so
+#6  Foam::fvMatrix<double>::solveSegregated(Foam::dictionary const&) in /usr/lib/openfoam/openfoam2406/platforms/linux64GccDPInt32Opt/lib/libfiniteVolume.so
+#7  ? in /usr/lib/openfoam/openfoam2406/platforms/linux64GccDPInt32Opt/lib/libfiniteVolume.so
+#8  Foam::fvMesh::solve(Foam::fvMatrix<double>&, Foam::dictionary const&) const in /usr/lib/openfoam/openfoam2406/platforms/linux64GccDPInt32Opt/lib/libfiniteVolume.so
+#9  ? in /usr/lib/openfoam/openfoam2406/platforms/linux64GccDPInt32Opt/bin/buoyantSimpleFoam
+#10  ? in /usr/lib/openfoam/openfoam2406/platforms/linux64GccDPInt32Opt/bin/buoyantSimpleFoam
+#11  ? in /lib/x86_64-linux-gnu/libc.so.6
+#12  __libc_start_main in /lib/x86_64-linux-gnu/libc.so.6
+#13  ? in /usr/lib/openfoam/openfoam2406/platforms/linux64GccDPInt32Opt/bin/buoyantSimpleFoam
+=============

@@ -1,0 +1,24 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+| =========                 | OpenFOAM                                       |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    location    "system";
+    object      fvOptions;
+}
+
+limitTemperature
+{
+    type            limitTemperature;
+    active          true;
+    limitTemperatureCoeffs
+    {
+        selectionMode   all;
+        min             250;
+        max             350;
+    }
+}
+

@@ -1,0 +1,34 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+| =========                 | OpenFOAM                                       |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    location    "system";
+    object      fvOptions;
+}
+
+heatSource
+{
+  type    scalarSemiImplicitSource;
+  active  yes;
+
+  scalarSemiImplicitSourceCoeffs
+  {
+    // where to apply
+    selectionMode  all;          // or: cellZone; cellZoneName myZone
+
+    // which field(s)
+    fieldNames     (h);          // target equation: sensible enthalpy h
+
+    // how to inject
+    volumeMode     absolute;     // SU has units of W/m3 for h-equation
+
+    injectionRateSuSp
+    {
+      h   (200000 0);            // 200 kW/m^3 source; tune as needed
+    }
+  }
+}
