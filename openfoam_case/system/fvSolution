@@ -1,0 +1,27 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+| =========                 | OpenFOAM: www.openfoam.com                      |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    location    "system";
+    object      fvSolution;
+}
+solvers
+{
+    p           { solver GAMG; tolerance 1e-7; relTol 0.1; smoother GaussSeidel; nCellsInCoarsestLevel 200; agglomerator faceAreaPair; }
+    U           { solver smoothSolver; smoother symGaussSeidel; tolerance 1e-6; relTol 0.1; }
+    "(k|epsilon)" { solver smoothSolver; smoother symGaussSeidel; tolerance 1e-6; relTol 0.1; }
+}
+SIMPLE
+{
+    nNonOrthogonalCorrectors 0;
+    residualControl { U 1e-4; p 1e-3; k 1e-4; epsilon 1e-4; }
+}
+relaxationFactors
+{
+    fields   { p 0.3; }
+    equations{ U 0.7; k 0.7; epsilon 0.7; }
+}

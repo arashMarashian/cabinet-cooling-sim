@@ -1,0 +1,9 @@
+# OpenFOAM time dirs
+[0-9]*/ 
+processor*/ 
+constant/polyMesh/
+# Python
+__pycache__/
+*.pyc
+# Results/plots
+results/*
